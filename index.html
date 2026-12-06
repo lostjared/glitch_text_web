@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shuffle, scramble, reverse, and convert text in your browser.">
+  <title>Glitch Text</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="page-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <h1>Glitch Text</h1>
+      </div>
+      <p>Text tools that run in your browser</p>
+    </header>
+
+    <form id="workspace" class="workbench">
+      <fieldset class="tool-picker">
+        <legend>Tools</legend>
+        <label><input type="radio" name="tool" value="shuffle" checked><span><b aria-hidden="true">⤨</b>Shuffle words</span></label>
+        <label><input type="radio" name="tool" value="scramble"><span><b aria-hidden="true">※</b>Scramble words</span></label>
+        <label><input type="radio" name="tool" value="reverse"><span><b aria-hidden="true">↶</b>Reverse text</span></label>
+        <label><input type="radio" name="tool" value="case"><span><b aria-hidden="true">Aa</b>Switch case</span></label>
+        <label><input type="radio" name="tool" value="encode"><span><b aria-hidden="true">0x</b>Encode hex</span></label>
+        <label><input type="radio" name="tool" value="decode"><span><b aria-hidden="true">#</b>Decode hex</span></label>
+        <label><input type="radio" name="tool" value="skip"><span><b aria-hidden="true">⎵</b>Collapse spaces</span></label>
+        <label><input type="radio" name="tool" value="minify"><span><b aria-hidden="true">≡</b>Minify text</span></label>
+      </fieldset>
+
+      <section class="editor" aria-labelledby="tool-title">
+        <div class="tool-header">
+          <div>
+            <h2 id="tool-title">Shuffle words</h2>
+            <p id="tool-description">Randomize the order of words and numbers. Punctuation is discarded.</p>
+          </div>
+          <div id="tool-options" class="tool-options" hidden>
+            <label for="tool-option">Mode</label>
+            <select id="tool-option"></select>
+          </div>
+        </div>
+
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-header">
+              <label for="input">Input</label>
+              <div class="pane-actions">
+                <button type="button" id="example">Example</button>
+                <button type="button" id="clear" disabled>Clear</button>
+              </div>
+            </div>
+            <textarea id="input" rows="12" placeholder="Paste or type text here…" spellcheck="false"></textarea>
+          </div>
+          <div class="pane">
+            <div class="pane-header">
+              <label for="output">Output</label>
+              <div class="pane-actions">
+                <button type="button" id="reuse" disabled>Use as input</button>
+                <button type="button" id="copy" disabled>Copy</button>
+              </div>
+            </div>
+            <textarea id="output" rows="12" placeholder="Your result appears here…" spellcheck="false" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <div class="run-controls">
+            <button type="submit" class="run">Run tool</button>
+            <kbd id="shortcut" aria-label="Control plus Enter">Ctrl + Enter</kbd>
+          </div>
+          <p id="status" role="status"></p>
+        </div>
+        <noscript><p>Enable JavaScript to run the text tools.</p></noscript>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
